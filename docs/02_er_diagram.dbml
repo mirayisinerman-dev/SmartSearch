@@ -1,0 +1,70 @@
+// dbdiagram.io uyumlu E-R şeması
+// https://dbdiagram.io/d adresine yapıştırıp görsel olarak dışa aktarabilirsiniz.
+
+Table Categories {
+  CategoryID int [pk, increment]
+  CategoryName nvarchar(100) [not null, unique]
+  Description nvarchar(255)
+}
+
+Table UsagePurposes {
+  PurposeID int [pk, increment]
+  PurposeName nvarchar(100) [not null, unique]
+  Description nvarchar(255)
+}
+
+Table Products {
+  ProductID int [pk, increment]
+  CategoryID int [not null, ref: > Categories.CategoryID]
+  ProductName nvarchar(150) [not null]
+  Brand nvarchar(80) [not null]
+  Price decimal(12,2) [not null]
+  StockQuantity int [not null]
+  Description nvarchar(500)
+  ImageUrl nvarchar(300)
+  IsFeatured bit [not null, default: 0]
+  CreatedAt datetime2 [not null]
+}
+
+Table ProductFeatures {
+  FeatureID int [pk, increment]
+  ProductID int [not null, ref: > Products.ProductID]
+  FeatureName nvarchar(100) [not null]
+  FeatureValue nvarchar(200) [not null]
+
+  indexes {
+    (ProductID, FeatureName) [unique]
+  }
+}
+
+Table ProductUsagePurposes {
+  ProductID int [pk, ref: > Products.ProductID]
+  PurposeID int [pk, ref: > UsagePurposes.PurposeID]
+  SuitabilityScore tinyint [not null]
+  RecommendationNote nvarchar(250) [not null]
+}
+
+Table Customers {
+  CustomerID int [pk, increment]
+  FullName nvarchar(120) [not null]
+  Email nvarchar(150) [not null, unique]
+  Address nvarchar(350) [not null]
+  CreatedAt datetime2 [not null]
+}
+
+Table Orders {
+  OrderID int [pk, increment]
+  OrderNumber varchar(30) [not null, unique]
+  CustomerID int [not null, ref: > Customers.CustomerID]
+  OrderDate datetime2 [not null]
+  Status nvarchar(30) [not null]
+  TotalAmount decimal(12,2) [not null]
+}
+
+Table OrderItems {
+  OrderItemID int [pk, increment]
+  OrderID int [not null, ref: > Orders.OrderID]
+  ProductID int [not null, ref: > Products.ProductID]
+  Quantity int [not null]
+  UnitPrice decimal(12,2) [not null]
+}

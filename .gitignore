@@ -1,0 +1,14 @@
+# Derleme ve IDE dosyalari
+backend/target/
+.idea/
+*.iml
+.vscode/
+*.log
+
+# Paylasim paketi ve yerel kurulum scriptleri
+Paylasim_Paketi/
+Ilk_Kurulum.bat
+scripts/
+
+# Yerel veritabani sifreleri iceren yerel ayar dosyasi (repoda application.properties.example bulunur)
+backend/src/main/resources/application.properties

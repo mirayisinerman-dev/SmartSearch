@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSearch | Ürün Önerisi</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="navbar-inner">
+        <a class="brand" href="/index.html">SmartSearch</a>
+        <div class="nav-links">
+            <a href="/index.html" class="active">Ürün Önerisi</a>
+            <a href="/products.html">Tüm Ürünler</a>
+            <a href="/cart.html">Sepet (<span id="cart-count">0</span>)</a>
+            <a href="/orders.html">Sipariş Sorgula</a>
+            <a href="/admin.html">Yönetim</a>
+        </div>
+    </div>
+</nav>
+
+<main class="container">
+    <section class="card">
+        <form id="recommend-form">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="min-budget">Minimum Bütçe (TL)</label>
+                    <input type="number" id="min-budget" min="0" step="500" placeholder="Örn: 5000">
+                </div>
+                <div class="form-group">
+                    <label for="max-budget">Maksimum Bütçe (TL)</label>
+                    <input type="number" id="max-budget" min="0" step="500" placeholder="Örn: 20000">
+                </div>
+                <div class="form-group">
+                    <label for="purpose-select">Kullanım Amacı</label>
+                    <select id="purpose-select">
+                        <option value="">Tümü</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="category-select">Kategori</label>
+                    <select id="category-select">
+                        <option value="">Tüm Kategoriler</option>
+                    </select>
+                </div>
+            </div>
+            <div class="btn-row">
+                <button type="submit" class="btn btn-primary">Uygun Ürünleri Öner</button>
+                <button type="button" id="reset-btn" class="btn btn-secondary">Temizle</button>
+            </div>
+        </form>
+        <div id="recommend-message"></div>
+    </section>
+
+    <section id="recommend-section" style="display:none;">
+        <div class="section-title">
+            <span>Önerilen Ürünler</span>
+            <small id="recommend-count" style="color:#6b7280; font-weight:400;"></small>
+        </div>
+        <div id="recommend-results" class="product-grid"></div>
+    </section>
+
+    <section>
+        <div class="section-title">
+            <span>Öne Çıkan Ürünler</span>
+            <a href="/products.html" style="font-size:0.9rem;">Tüm kataloğu gör &rarr;</a>
+        </div>
+        <div id="featured-grid" class="product-grid"></div>
+    </section>
+</main>
+
+<footer class="footer">
+    SmartSearch &copy; 2026
+</footer>
+
+<script src="/js/common.js"></script>
+<script src="/js/home.js"></script>
+</body>
+</html>

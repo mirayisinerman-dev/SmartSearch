@@ -1,0 +1,16 @@
+USE master;
+GO
+
+IF DB_ID(N'EticaretOneriDB') IS NOT NULL
+BEGIN
+    ALTER DATABASE EticaretOneriDB SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+    DROP DATABASE EticaretOneriDB;
+END
+GO
+
+CREATE DATABASE EticaretOneriDB
+COLLATE Turkish_CI_AS;
+GO
+
+USE EticaretOneriDB;
+GO

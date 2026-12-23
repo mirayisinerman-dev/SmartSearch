@@ -1,0 +1,14 @@
+server.port=8080
+
+# Bu dosyayi 'application.properties' olarak kopyalayip kendi SQL Server bilgilerinizi girin.
+spring.datasource.url=jdbc:sqlserver://localhost:1433;databaseName=EticaretOneriDB;encrypt=true;trustServerCertificate=true;
+spring.datasource.username=eticaret_user
+spring.datasource.password=SIFRENIZ
+spring.datasource.driver-class-name=com.microsoft.sqlserver.jdbc.SQLServerDriver
+
+# Tablolar yalnizca SQL scriptleri ile olusturulur; otomatik sema uretimi kapalidir.
+spring.sql.init.mode=never
+
+# Yonetim CRUD islemleri varsayilan (production/public) ortamda kapalidir.
+# Yerel demo icin uygulamayi --spring.profiles.active=dev ile baslatin.
+app.admin.enabled=false
