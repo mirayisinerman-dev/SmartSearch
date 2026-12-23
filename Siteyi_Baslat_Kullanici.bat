@@ -14,7 +14,7 @@ where mvn >nul 2>nul
 if %errorlevel%==0 (
     set "MVN_CMD=mvn"
 ) else (
-    for /f "delims=" %%I in ('powershell -NoProfile -Command "(Get-ChildItem -Path 'C:\Program Files\JetBrains', \"$env:LOCALAPPDATA\Programs\" -Filter 'mvn.cmd' -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName)"') do set "MVN_CMD=%%I"
+    for /f "delims=" %%I in ('powershell -NoProfile -Command "Get-ChildItem -Path 'C:\Program Files\JetBrains','%LOCALAPPDATA%\Programs' -Filter 'mvn.cmd' -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName"') do set "MVN_CMD=%%I"
 )
 
 if "%MVN_CMD%"=="" (
